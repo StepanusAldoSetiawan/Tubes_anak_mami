@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMIAGRO — Powering Every Step of Your Plantation</title>
+<meta name="description" content="MAMIAGRO: promosi peralatan perkebunan profesional. Proyek latihan Tugas Besar Komputasi Awan kelompok Anak Mami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#beranda">Lewati ke konten</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#beranda" aria-label="MAMIAGRO beranda"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 28C8 24 5 16 7 6c8 0 14 5 12 14" fill="none" stroke="#A8D66D" stroke-width="2.5" stroke-linecap="round"/><path d="M16 28c0-8 4-12 10-14" fill="none" stroke="#E69A42" stroke-width="2.5" stroke-linecap="round"/></svg>MAMIAGRO</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav id="menu" aria-label="Navigasi utama">
+    <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#produk">Produk</a><a href="#jadwal">Jadwal</a><a href="#team">Our Team</a><a href="#penyelenggara">Penyelenggara</a><a class="cta" href="#kontak">Hubungi Kami</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="hero-copy">
+    <p class="kicker">Powering Every Step of Your Plantation</p>
+    <h1>Powering Your Plantation. Elevating Your Productivity.</h1>
+    <p class="lead">Temukan berbagai peralatan perkebunan berkualitas untuk mendukung pekerjaan yang lebih efektif, praktis, dan produktif.</p>
+    <div class="btns"><a class="btn primary" href="#produk">Explore Products</a><a class="btn ghost" href="#tentang">Discover MAMIAGRO</a></div>
+  </div>
+  <div class="stage" id="stage" aria-label="Model 3D traktor, seret untuk memutar" role="img">
+    <div class="loader" id="loader"><i></i><span>Memuat traktor 3D…</span></div>
+    <div class="fallback" id="fallback" hidden><img src="images/traktor.jpg" alt="Traktor perkebunan di lahan hijau" onerror="this.remove()"><p>Tampilan 3D tidak tersedia di perangkat ini.</p></div>
+    <p class="hint">Seret untuk memutar</p>
+  </div>
+</section>
+
+<section class="sec about" id="tentang">
+  <div class="wrap split">
+    <div class="photo reveal"><img src="images/perkebunan.jpg" alt="Hamparan kebun kelapa sawit saat pagi hari" loading="lazy" onerror="this.remove()"></div>
+    <div class="reveal">
+      <h2>Alat yang tepat untuk setiap pekerjaan kebun</h2>
+      <p>MAMIAGRO adalah brand promosi peralatan perkebunan yang mengumpulkan perkakas untuk karet, sawit, dan perawatan kebun dalam satu katalog yang mudah dibaca. Setiap produk disertai deskripsi, keunggulan, dan harga simulasi agar pekebun bisa membandingkan sebelum bertanya.</p>
+      <p>Tujuan kami sederhana: membantu pekerjaan di lahan menjadi lebih efektif, praktis, dan produktif. MAMIAGRO dibuat sebagai proyek latihan Tugas Besar Komputasi Awan oleh kelompok Anak Mami.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="produk">
+  <div class="wrap">
+    <h2 class="reveal">Katalog produk</h2>
+    <div class="tools reveal">
+      <label class="sr" for="q">Cari produk</label>
+      <input id="q" type="search" placeholder="Cari produk, misalnya egrek…">
+      <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="note">Harga hanya simulasi dan dapat berubah sewaktu-waktu.</p>
+  </div>
+</section>
+
+<section class="sec" id="keunggulan">
+  <div class="wrap">
+    <h2 class="reveal">Mengapa MAMIAGRO</h2>
+    <div class="feat">
+      <article class="reveal"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6"/></svg><h3>Ragam alat perkebunan</h3><p>Dari penyadap karet hingga traktor, tersedia dalam satu tempat.</p></article>
+      <article class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3>Informasi produk transparan</h3><p>Deskripsi, keunggulan, dan harga simulasi ditampilkan jelas.</p></article>
+      <article class="reveal"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><h3>Pilihan sesuai kebutuhan</h3><p>Filter kategori dan pencarian membantu menemukan alat yang pas.</p></article>
+      <article class="reveal"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><h3>Kemudahan konsultasi</h3><p>Tombol Tanya Produk menghubungkan Anda ke tim kami.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="jadwal">
+  <div class="wrap">
+    <h2 class="reveal">Jadwal kegiatan</h2>
+    <ol class="tl">
+      <li class="reveal"><time><span id="jam-pembukaan">09.00</span>–09.30</time><div><h3>Pembukaan</h3><p>Sambutan dan pengantar tentang MAMIAGRO.</p></div></li>
+      <li class="reveal"><time>09.30–11.00</time><div><h3>Pengenalan produk</h3><p>Penjelasan fungsi dan keunggulan tiap peralatan.</p></div></li>
+      <li class="reveal"><time>11.00–12.30</time><div><h3>Demonstrasi dan konsultasi</h3><p>Praktik penggunaan alat dan tanya jawab langsung.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="wrap">
+    <h2 class="reveal">Meet the People Behind MAMIAGRO</h2>
+    <div class="team" id="teamGrid"></div>
+  </div>
+</section>
+
+<section class="sec dark" id="penyelenggara">
+  <div class="wrap">
+    <h2 class="reveal">Penyelenggara</h2>
+    <dl class="org reveal">
+      <div><dt>Nama kelompok</dt><dd>Anak Mami</dd></div>
+      <div><dt>Jumlah anggota</dt><dd>4 orang</dd></div>
+      <div><dt>Brand proyek</dt><dd>MAMIAGRO</dd></div>
+    </dl>
+    <p class="reveal">Website ini merupakan proyek latihan Tugas Besar Komputasi Awan.</p>
+  </div>
+</section>
+</main>
+
+<footer id="kontak">
+  <div class="wrap fgrid">
+    <div><a class="logo" href="#beranda">MAMIAGRO</a><p>Powering Every Step of Your Plantation. Promosi peralatan perkebunan profesional.</p></div>
+    <div><h3>Navigasi</h3><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#produk">Produk</a><a href="#jadwal">Jadwal</a><a href="#team">Our Team</a></div>
+    <div><h3>Kategori</h3><a href="#produk" data-cat="Karet">Karet</a><a href="#produk" data-cat="Sawit">Sawit</a><a href="#produk" data-cat="Perawatan">Perawatan</a><a href="#produk" data-cat="Mesin">Mesin</a></div>
+    <div><h3>Kelompok</h3><p>Anak Mami · 4 anggota<br>Proyek Tugas Besar Komputasi Awan</p></div>
+  </div>
+  <p class="copy">© 2026 MAMIAGRO — Anak Mami</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="box"><button class="x" id="mClose" aria-label="Tutup">×</button><div id="mBody"></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
