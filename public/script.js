@@ -10,10 +10,10 @@ const PRODUCTS = [
  {id:6,name:'Traktor dan Peralatan Pendukung',cat:'Mesin',price:185000000,icon:'M3 15h10v-5h4l3 5h1M5 20a3 3 0 1 0 .1 0M18 19a2 2 0 1 0 .1 0M13 10V5h3',desc:'Traktor kebun beserta implemen pendukung untuk pengolahan lahan luas.',pros:['Tenaga besar','Implemen bisa diganti','Cocok untuk lahan luas'],specs:[['Jenis','Traktor roda empat'],['Kegunaan','Olah tanah, angkut, tarik implemen'],['Layanan','Konsultasi pemilihan implemen']]}
 ];
 const TEAM = [ // ganti nama, peran, bio, tugas, keahlian, dan tautan (links kosong = tidak tampil)
- {name:'[Stepanus Aldo Setiawan]',role:'Project Leader',desc:'Mengkoordinasikan perencanaan dan pengembangan proyek.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Menyusun rencana dan pembagian tugas','Mengawasi kemajuan proyek'],skills:['Manajemen proyek','Komunikasi'],links:[],color:'#123D2B'},
- {name:'[M. Gilang Ramadhan]',role:'Frontend Developer',desc:'Bertanggung jawab terhadap struktur HTML dan tampilan website.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Membangun struktur HTML dan CSS','Menghubungkan interaksi JavaScript'],skills:['HTML','CSS','JavaScript'],links:[],color:'#2f6b45'},
- {name:'[Kristian Vandi Hermawan]',role:'UI/UX & Visual Designer',desc:'Mengembangkan desain visual, tata letak, dan aset gambar.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Merancang tata letak dan palet warna','Menyiapkan aset gambar'],skills:['UI/UX','Desain visual'],links:[],color:'#8a5a1f'},
- {name:'[Efraim]',role:'Documentation & Testing',desc:'Mengelola dokumentasi, pengujian, dan evaluasi website.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Menulis dokumentasi dan README','Mencatat hasil uji dan kontribusi'],skills:['Dokumentasi','Pengujian'],links:[],color:'#4d6b2a'}
+ {name:'[Nama Anggota 1]',role:'Project Leader',desc:'Mengkoordinasikan perencanaan dan pengembangan proyek.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Menyusun rencana dan pembagian tugas','Mengawasi kemajuan proyek'],skills:['Manajemen proyek','Komunikasi'],links:[],color:'#123D2B'},
+ {name:'[Nama Anggota 2]',role:'Frontend Developer',desc:'Bertanggung jawab terhadap struktur HTML dan tampilan website.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Membangun struktur HTML dan CSS','Menghubungkan interaksi JavaScript'],skills:['HTML','CSS','JavaScript'],links:[],color:'#2f6b45'},
+ {name:'[Nama Anggota 3]',role:'UI/UX & Visual Designer',desc:'Mengembangkan desain visual, tata letak, dan aset gambar.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Merancang tata letak dan palet warna','Menyiapkan aset gambar'],skills:['UI/UX','Desain visual'],links:[],color:'#8a5a1f'},
+ {name:'[Nama Anggota 4]',role:'Documentation & Testing',desc:'Mengelola dokumentasi, pengujian, dan evaluasi website.',bio:'Ganti teks ini dengan profil singkat anggota dan perannya dalam proyek MAMIAGRO.',tasks:['Menulis dokumentasi dan README','Mencatat hasil uji dan kontribusi'],skills:['Dokumentasi','Pengujian'],links:[],color:'#4d6b2a'}
 ];
 const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
 const gmail = (subject, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -110,73 +110,141 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if (!window.THREE) return showFallback();
   let renderer;
   try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { return showFallback(); }
+  const V3 = THREE.Vector3;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   stage.prepend(renderer.domElement);
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(35, 1, .1, 100);
-  scene.add(new THREE.HemisphereLight(0xdff5c8, 0x09251B, .9));
-  const sun = new THREE.DirectionalLight(0xffe2b0, 1.3);
-  sun.position.set(4, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, {left:-6, right:6, top:6, bottom:-6});
-  scene.add(sun);
-  const rim = new THREE.DirectionalLight(0xA8D66D, .9); rim.position.set(-5, 3, -4); scene.add(rim);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.ShadowMaterial({opacity:.35}));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
+
+  /* pantulan studio untuk cat dan krom */
+  (function env() {
+    const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene();
+    const geo = new THREE.SphereGeometry(20, 32, 16), cols = [], lo = new THREE.Color(0x020b07), hi = new THREE.Color(0x2a5a41), c = new THREE.Color();
+    const pos = geo.attributes.position; for (let i = 0; i < pos.count; i++) { c.copy(lo).lerp(hi, (pos.getY(i) / 20 + 1) / 2); cols.push(c.r, c.g, c.b); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+    es.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.BackSide})));
+    const panel = (w, h, p, k, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k), side:THREE.DoubleSide})); m.position.set(...p); m.lookAt(0, 0, 0); es.add(m); };
+    panel(14, 5, [0, 13, 2], 7, 0xffffff); panel(5, 9, [-11, 5, 6], 5, 0xfff1d6); panel(5, 9, [11, 4, -6], 4, 0xdaf5b8); panel(12, 2, [0, 3, -13], 3, 0xffffff);
+    scene.environment = pm.fromScene(es, .03).texture; pm.dispose();
+  })();
+
+  scene.add(new THREE.HemisphereLight(0xdff5c8, 0x09251B, .3));
+  const sun = new THREE.DirectionalLight(0xfff0d6, 1.8); sun.position.set(5, 8, 6); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+  Object.assign(sun.shadow.camera, {left:-7, right:7, top:7, bottom:-7}); scene.add(sun);
+  const rimL = new THREE.DirectionalLight(0xA8D66D, 1.8); rimL.position.set(-6, 3, -5); scene.add(rimL);
+  const rimO = new THREE.DirectionalLight(0xE69A42, 1.0); rimO.position.set(6, 2, -6); scene.add(rimO);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.ShadowMaterial({opacity:.5}));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
+  /* partikel debu cahaya (ringan) */
+  const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
+  const dp = new Float32Array(70 * 3); for (let i = 0; i < 70; i++) { const a = Math.random() * 6.283, r = 2.8 + Math.random() * 4.5; dp[i * 3] = Math.cos(a) * r; dp[i * 3 + 1] = .2 + Math.random() * 4.5; dp[i * 3 + 2] = Math.sin(a) * r; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({map:dotTex, color:0xA8D66D, size:.14, transparent:true, opacity:.8, depthWrite:false, blending:THREE.AdditiveBlending})); scene.add(dust);
+
   const pivot = new THREE.Group(); scene.add(pivot);
-  const std = (c, r = .5, m = .2) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:m});
+
+  /* ---- helper bentuk ---- */
+  function rrShape(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+  function rbox(w, h, d, r, mat) { const b = Math.min(.03, r * .5);
+    const geo = new THREE.ExtrudeGeometry(rrShape(w - 2 * b, h - 2 * b, Math.max(r - b, .001)), {depth:d - 2 * b, bevelEnabled:true, bevelThickness:b, bevelSize:b, bevelSegments:3, curveSegments:6});
+    geo.translate(0, 0, -(d - 2 * b) / 2); return new THREE.Mesh(geo, mat); }
+  function decalTex() { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const x = c.getContext('2d');
+    x.font = '800 140px Georgia, serif'; x.fillStyle = '#F5F5EF'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MAMIAGRO', 512, 100);
+    x.fillStyle = '#A8D66D'; x.fillRect(200, 190, 624, 10); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; }
+
+  /* ---- traktor merah utilitas (tanpa kabin, rangka pelindung, roda bergerigi) ---- */
   function buildTractor() {
-    const g = new THREE.Group();
-    const green = std(0x2f8f3a, .32, .35), greenD = std(0x1f6a2b, .4, .3), yellow = std(0xf2c230, .35, .3),
-          dark = std(0x141414, .95, 0), steel = std(0x9aa3a0, .3, .8), glass = new THREE.MeshStandardMaterial({color:0x8fd3e8, roughness:.05, metalness:.4, transparent:true, opacity:.35}),
-          lamp = new THREE.MeshStandardMaterial({color:0xfff3c4, emissive:0xffe9a0, emissiveIntensity:1.6});
-    const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
-    const box = (w, h, d, mat, x, y, z) => add(new THREE.BoxGeometry(w, h, d), mat, x, y, z);
-    box(2.9, .35, .8, dark, .1, .85, 0);
-    box(1.5, .62, .78, green, 1.15, 1.3, 0);
-    box(1.2, .22, .74, greenD, 1.3, 1.72, 0);
-    box(.12, .55, .7, dark, 1.93, 1.3, 0);
-    for (let i = -2; i <= 2; i++) box(.02, .5, .05, steel, 1.995, 1.3, i * .12);
-    box(.4, .3, 1.1, yellow, 2.05, .78, 0);
-    [-.38, .38].forEach(z => add(new THREE.SphereGeometry(.1, 16, 12), lamp, 1.97, 1.62, z));
-    add(new THREE.CylinderGeometry(.05, .05, .85, 14), steel, 1.45, 2.05, .28);
-    add(new THREE.CylinderGeometry(.075, .05, .08, 14), dark, 1.45, 2.5, .28);
-    box(1.15, .1, 1.0, greenD, -.55, 1.1, 0);
-    box(1.2, .1, 1.1, green, -.55, 2.75, 0);
-    [[.55, .5], [.55, -.5], [-.55, .5], [-.55, -.5]].forEach(([x, z]) => box(.07, 1.6, .07, dark, -.55 + x, 1.95, z));
-    box(1.1, 1.4, .94, glass, -.55, 1.95, 0);
-    box(.4, .45, .35, dark, -.75, 1.45, 0);
-    add(new THREE.TorusGeometry(.16, .02, 8, 20), dark, -.05, 1.75, 0).rotation.y = Math.PI / 2;
-    box(.12, .08, .5, lamp, .1, 2.78, 0);
-    function wheel(x, y, z, r, w) {
-      const t = add(new THREE.CylinderGeometry(r, r, w, 40), dark, x, y, z); t.rotation.x = Math.PI / 2;
-      const rim = add(new THREE.CylinderGeometry(r * .58, r * .58, w + .04, 32), yellow, x, y, z); rim.rotation.x = Math.PI / 2;
-      const hub = add(new THREE.CylinderGeometry(r * .2, r * .2, w + .1, 16), steel, x, y, z); hub.rotation.x = Math.PI / 2;
-      for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2;
-        const l = box(r * .13, r * .16, w * .96, dark, x + Math.cos(a) * (r + r * .03), y + Math.sin(a) * (r + r * .03), z); l.rotation.z = a; }
+    const tr = new THREE.Group(), g = new THREE.Group(); tr.add(g);
+    tr.userData = {body:g, wheels:[], lamp:null, exhaust:[.55, 3.1, .2]};
+    const P = o => new THREE.MeshPhysicalMaterial(o), S = o => new THREE.MeshStandardMaterial(o);
+    const red = P({color:0xd0141c, metalness:.4, roughness:.27, clearcoat:1, clearcoatRoughness:.05}), redDS = red.clone(); redDS.side = THREE.DoubleSide;
+    const redD = P({color:0x8c0d13, metalness:.5, roughness:.35, clearcoat:.7}), black = S({color:0x131313, roughness:.45, metalness:.4});
+    const rubber = S({color:0x1b1b1b, roughness:.95, metalness:0, side:THREE.DoubleSide}), chrome = S({color:0xf0f0f0, roughness:.1, metalness:1}), steel = S({color:0x8f9894, roughness:.35, metalness:.85});
+    const lamp = S({color:0xffffff, emissive:0xfff0c0, emissiveIntensity:1.6}); tr.userData.lamp = lamp;
+    const put = (m, x, y, z, par = g) => { m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
+    const rb = (w, h, d, r, mat, x, y, z) => put(rbox(w, h, d, r, mat), x, y, z);
+    const bx = (w, h, d, mat, x, y, z) => put(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat), x, y, z);
+    const cyl = (rt, rb2, h, mat, x, y, z, ax) => { const m = put(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb2, h, 28), mat), x, y, z); if (ax === 'x') m.rotation.z = Math.PI / 2; if (ax === 'z') m.rotation.x = Math.PI / 2; return m; };
+    const bar = (a, b, r, mat) => { const va = new V3(...a), d = new V3(...b).sub(va), len = d.length(); const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), mat);
+      m.position.copy(va).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize()); m.castShadow = true; g.add(m); return m; };
+
+    // mesin dan transmisi yang terlihat
+    rb(1.4, .5, .52, .06, redD, 1.15, .76, 0); rb(1.0, .16, .4, .04, black, 1.1, .45, 0);
+    rb(1.2, .7, .55, .08, red, -.25, .9, 0); rb(.3, .3, 1.4, .05, black, -.85, 1.05, 0);
+    rb(.5, .26, .6, .05, black, 1.55, .6, 0); rb(.2, .18, 1.1, .04, black, 1.55, .62, 0);
+    cyl(.07, .07, .3, black, .9, .66, .3, 'z'); cyl(.05, .05, .5, chrome, 1.4, .55, .3, 'x'); cyl(.05, .05, .4, chrome, .6, .95, -.3, 'x');
+    // kap mesin dan panel samping bermerek
+    rb(1.7, .9, .7, .1, red, 1.15, 1.45, 0); rb(1.2, .08, .66, .04, redD, 1.2, 1.93, 0);
+    const dm = new THREE.MeshBasicMaterial({map:decalTex(), transparent:true, polygonOffset:true, polygonOffsetFactor:-2, toneMapped:false});
+    [1, -1].forEach(s => {
+      rb(1.0, .24, .012, .07, black, 1.15, 1.55, s * .356);
+      const d = new THREE.Mesh(new THREE.PlaneGeometry(.94, .235), dm); d.position.set(1.15, 1.55, s * .364); if (s < 0) d.rotation.y = Math.PI; g.add(d);
+      for (let i = 0; i < 4; i++) bx(.02, .22, .01, black, 1.8 - i * .06, 1.2, s * .353);
+    });
+    rb(.05, .66, .56, .05, black, 2.02, 1.42, 0); for (let i = 0; i < 6; i++) bx(.012, .02, .5, chrome, 2.05, 1.18 + i * .1, 0);
+    [1, -1].forEach(s => { cyl(.1, .1, .06, black, 2.03, 1.62, s * .26, 'x'); cyl(.075, .075, .02, lamp, 2.065, 1.62, s * .26, 'x'); });
+    // dasbor, setir, kursi, lantai
+    rb(.55, .6, .62, .08, red, .1, 1.5, 0); rb(.9, .07, 1.0, .03, redD, -.5, 1.28, 0);
+    bar([.02, 1.75, 0], [-.18, 2.1, 0], .028, black);
+    const swG = new THREE.Group(); swG.position.set(-.2, 2.16, 0); swG.rotation.z = .45 + Math.PI / 2; g.add(swG);
+    const sw = new THREE.Mesh(new THREE.TorusGeometry(.19, .024, 10, 28), black); sw.rotation.y = Math.PI / 2; sw.castShadow = true; swG.add(sw);
+    rb(.5, .1, .5, .05, black, -.7, 1.66, 0); cyl(.05, .05, .35, black, -.7, 1.47, 0); rb(.08, .5, .46, .05, black, -.97, 1.98, 0).rotation.z = -.12;
+    // rangka pelindung (ROPS)
+    [-1.4, -.4].forEach(x => [.5, -.5].forEach(z => bar([x, 1.3, z], [x, 2.95, z], .03, black)));
+    [.5, -.5].forEach(z => bar([-1.4, 2.95, z], [-.4, 2.95, z], .03, black)); [-1.4, -.4].forEach(x => bar([x, 2.95, .5], [x, 2.95, -.5], .03, black));
+    [.5, -.5].forEach(z => bar([-1.4, 2.4, z], [-.4, 2.4, z], .02, black));
+    // knalpot, filter udara, langkah kaki
+    bar([.55, 1.9, .2], [.55, 3.05, .2], .045, black); cyl(.09, .09, .7, steel, .55, 2.45, .2); cyl(.065, .065, .05, black, .55, 3.1, .2);
+    cyl(.1, .1, .22, black, .95, 2.02, -.2); put(new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), steel), .95, 2.13, -.2);
+    [1, -1].forEach(s => rb(.35, .05, .2, .02, black, .4, .72, s * .52));
+    // roda
+    function wheel(x, y, z, r, w, n) {
+      const wg = new THREE.Group(); wg.position.set(x, y, z); g.add(wg);
+      const add = m => { m.castShadow = m.receiveShadow = true; wg.add(m); return m; }, ri = r * .6;
+      const pts = [[ri, -w / 2], [r * .93, -w * .49], [r * .985, -w * .38], [r, -w * .2], [r, w * .2], [r * .985, w * .38], [r * .93, w * .49], [ri, w / 2]].map(p => new THREE.Vector2(p[0], p[1]));
+      const tg = new THREE.LatheGeometry(pts, 56); tg.rotateX(Math.PI / 2); add(new THREE.Mesh(tg, rubber));
+      const mk = (rd, h, mat) => { const m = add(new THREE.Mesh(new THREE.CylinderGeometry(rd, rd, h, 36), mat)); m.rotation.x = Math.PI / 2; return m; };
+      mk(ri * .98, w * .8, red); mk(ri * .72, w * .88, redD); mk(r * .2, w + .1, chrome);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, b = add(new THREE.Mesh(new THREE.CylinderGeometry(r * .025, r * .025, w + .08, 8), chrome)); b.position.set(Math.cos(a) * r * .3, Math.sin(a) * r * .3, 0); b.rotation.x = Math.PI / 2; }
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(r * .13, r * .19, w * .5), rubber, n * 2), o = new THREE.Object3D(); o.rotation.order = 'ZXY'; let k = 0;
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; [-1, 1].forEach(sd => { o.position.set(Math.cos(a) * r * 1.012, Math.sin(a) * r * 1.012, sd * w * .24); o.rotation.set(sd * .55, 0, a); o.updateMatrix(); im.setMatrixAt(k++, o.matrix); }); }
+      im.castShadow = true; wg.add(im); tr.userData.wheels.push({g:wg, r});
     }
-    [.62, -.62].forEach(z => wheel(-.95, 1.0, z * 1.04, 1.0, .5));
-    [.58, -.58].forEach(z => wheel(1.45, .62, z, .62, .32));
-    [.62, -.62].forEach(z => { const f = add(new THREE.CylinderGeometry(1.12, 1.12, .62, 36, 1, true, Math.PI / 2, Math.PI), green, -.95, 1.0, z * 1.04);
-      f.rotation.x = Math.PI / 2; f.material.side = THREE.DoubleSide; });
-    box(.3, .15, .5, steel, -1.95, .75, 0);
-    g.position.y = .02; g.rotation.y = -.6; return g;
+    function fender(x, y, z, r, w) { const f = put(new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 40, 1, true, Math.PI / 2, Math.PI), redDS), x, y, z); f.rotation.x = Math.PI / 2; }
+    [1, -1].forEach(s => { wheel(-.85, 1.05, s * .78, 1.05, .55, 22); fender(-.85, 1.05, s * .78, 1.15, .72); wheel(1.55, .62, s * .52, .62, .3, 18); });
+    // hitch tiga titik dan drawbar
+    [1, -1].forEach(s => { bar([-1.2, .95, s * .3], [-2.25, .8, s * .42], .035, black); put(new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 10), chrome), -2.25, .8, s * .42); bar([-1.1, 1.6, s * .55], [-1.6, 1.45, s * .75], .045, red); });
+    bar([-1.2, 1.6, 0], [-1.95, 1.25, 0], .03, black); rb(.8, .06, .2, .02, black, -1.9, .55, 0); cyl(.035, .035, .3, chrome, -1.5, .9, 0, 'x');
+    return tr;
   }
   function frame(obj) {
-    const box = new THREE.Box3().setFromObject(obj), s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-    const k = 4 / Math.max(s.x, s.y, s.z); obj.scale.setScalar(k);
-    obj.position.sub(c.multiplyScalar(k)); obj.position.y += s.y * k / 2; pivot.add(obj);
+    const box = new THREE.Box3().setFromObject(obj), s = box.getSize(new V3()), c = box.getCenter(new V3());
+    const k = 4.6 / Math.max(s.x, s.z); obj.scale.setScalar(k);
+    obj.position.set(-c.x * k, -box.min.y * k, -c.z * k); pivot.add(obj);
+  }
+
+  /* ---- animasi: masuk menyetir, getar mesin, asap knalpot, rev berkala ---- */
+  let ud = null; const smoke = [], DRIVE = 7;
+  function initSmoke() {
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(220,220,220,.9)'); gr.addColorStop(1, 'rgba(220,220,220,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); const tex = new THREE.CanvasTexture(c);
+    for (let i = 0; i < 14; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthWrite:false, opacity:0})); sp.userData.o = i / 14; ud.body.add(sp); smoke.push(sp); }
   }
   const done = () => loader.classList.add('done');
   if (THREE.GLTFLoader) {
     new THREE.GLTFLoader().load('models/tractor.glb', gltf => {
       gltf.scene.traverse(o => { if (o.isMesh) o.castShadow = true; }); frame(gltf.scene); done();
-    }, undefined, () => { frame(buildTractor()); done(); });
-  } else { frame(buildTractor()); done(); }
+    }, undefined, () => { const t = buildTractor(); frame(t); ud = t.userData; initSmoke(); done(); });
+  } else { const t = buildTractor(); frame(t); ud = t.userData; initSmoke(); done(); }
 
-  let rot = .6, vel = 0, drag = false, lx = 0, px = 0, py = 0;
+  /* kontrol: drag memutar */
+  let rot = -.55, vel = 0, drag = false, lx = 0, px = 0, py = 0;
   const el = renderer.domElement; el.style.touchAction = 'pan-y';
   el.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; el.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });
   el.addEventListener('pointermove', e => {
@@ -184,8 +252,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     const r = el.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5;
   });
   const up = () => { drag = false; stage.style.cursor = 'grab'; };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  stage.style.cursor = 'grab';
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); stage.style.cursor = 'grab';
   function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
   let visible = true; new IntersectionObserver(e => visible = e[0].isIntersecting).observe(stage);
@@ -193,10 +260,24 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   (function loop(t) {
     requestAnimationFrame(loop);
     if (!visible) return;
-    if (!drag) { vel *= .95; rot += vel + (reduce ? 0 : .003); }
-    pivot.rotation.y = rot;
-    const intro = reduce ? 1 : Math.min((t - t0) / 1800, 1), e = 1 - Math.pow(1 - intro, 3);
-    cam.position.set(px * .8, 3 + py * -.5 + (1 - e) * 2, 9 + (1 - e) * 4);
-    cam.lookAt(0, 1.3, 0); renderer.render(scene, cam);
+    const time = t - t0, intro = reduce ? 1 : Math.min(time / 2600, 1), e = 1 - Math.pow(1 - intro, 3);
+    if (ud) {
+      const rev = reduce ? 0 : Math.pow(Math.max(0, Math.sin(time * .0007 - 1)), 10);
+      ud.body.position.x = -DRIVE * (1 - e);
+      ud.wheels.forEach(w => w.g.rotation.z = -(DRIVE * e) / w.r);
+      if (!reduce) {
+        const k = intro < 1 ? .5 : 1; ud.body.position.y = Math.sin(time * .05) * (.003 + .004 * rev) * k; ud.body.rotation.z = Math.sin(time * .037) * (.002 + .003 * rev) * k;
+        const ex = ud.exhaust;
+        smoke.forEach(s => { const p = (time * .00035 + s.userData.o) % 1;
+          s.position.set(ex[0] - p * .5, ex[1] + p * 1.6, ex[2]); s.scale.setScalar(.15 + p * .65 * (1 + rev * .5));
+          s.material.opacity = (1 - p) * (1 - Math.exp(-p * 12)) * (.26 + rev * .3 + (1 - e) * .2); });
+      }
+      ud.lamp.emissiveIntensity = 1.5 + rev * 1.5;
+    }
+    dust.rotation.y = time * .00006; dust.position.y = Math.sin(time * .0004) * .15;
+    if (!drag) { vel *= .95; rot += vel + (reduce ? 0 : .0025); }
+    pivot.rotation.y = rot + scrollY * .0025;
+    const ci = reduce ? 1 : Math.min(time / 2200, 1), ce = 1 - Math.pow(1 - ci, 3), d = (cam.aspect < 1.1 ? 14 : 11) + (1 - ce) * 4;
+    cam.position.set(px * 1.0, 3.1 - py * .6 + (1 - ce) * 1.5, d); cam.lookAt(0, 1.45, 0); renderer.render(scene, cam);
   })(t0);
 })();
