@@ -106,10 +106,10 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 /* ====== 3D TRAKTOR (model GLB: models/tractor.glb) ====== */
 (function hero3D() {
   const stage = $('#stage'), loader = $('#loader'), fb = $('#fallback'), lt = loader.querySelector('span');
-  const showFallback = () => { loader.classList.add('done'); fb.hidden = false; };
-  if (!window.THREE || !THREE.GLTFLoader) return showFallback();
+  const showFallback = msg => { loader.classList.add('done'); fb.hidden = false; const p = fb.querySelector('p'); if (p && msg) p.textContent = msg; if (msg) console.warn('[MAMIAGRO 3D]', msg); };
+  if (!window.THREE || !THREE.GLTFLoader) return showFallback('Library Three.js gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.');
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { return showFallback(); }
+  try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); } catch (e) { return showFallback('Browser atau perangkat ini tidak mendukung WebGL.'); }
   const V3 = THREE.Vector3;
 
   /* ===== PENGATURAN WARNA & CAHAYA (ubah di sini) ===== */
@@ -204,8 +204,15 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     wheels.forEach(w => { const p = w.g.getWorldPosition(new V3()); blob(w.r * 2.7, w.w * 1.5, p.x, p.z); });
     loader.classList.add('done');
   }
-  new THREE.GLTFLoader().load('models/tractor.glb', build,
-    xhr => { if (xhr.lengthComputable) lt.textContent = 'Memuat traktor 3D… ' + Math.round(xhr.loaded / xhr.total * 100) + '%'; }, showFallback);
+  const gl = new THREE.GLTFLoader();
+  const fail = err => { console.error('[MAMIAGRO 3D] gagal memuat model', err); showFallback('Model 3D gagal dimuat' + (err && err.message ? ' (' + err.message + ')' : '') + '. Coba muat ulang atau jalankan lewat server lokal.'); };
+  const safeBuild = g => { try { build(g); } catch (e) { fail(e); } };
+  const viaData = err => {   // cadangan: model tertanam di tractor-data.js (jalan juga dari file://)
+    if (!window.TRACTOR_B64) return fail(err);
+    try { const bin = atob(window.TRACTOR_B64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); gl.parse(u.buffer, '', safeBuild, fail); } catch (e) { fail(e); }
+  };
+  gl.load('models/tractor.glb', safeBuild,
+    xhr => { if (xhr.lengthComputable) lt.textContent = 'Memuat traktor 3D… ' + Math.round(xhr.loaded / xhr.total * 100) + '%'; }, viaData);
 
   /* kontrol: drag memutar */
   let rot = .6, vel = 0, drag = false, lx = 0, px = 0, py = 0;
