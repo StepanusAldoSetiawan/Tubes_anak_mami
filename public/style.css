@@ -154,3 +154,7 @@ body.lock{overflow:hidden}
 .more{display:inline-block;margin-top:.7rem;font-size:.85rem;font-weight:700;color:var(--orange)}
 .member.reveal.in{transition:opacity .7s,transform .3s,box-shadow .3s}
 @media(max-width:760px){.pm{grid-template-columns:1fr}.pm-visual{min-height:210px}.pm-info{padding:1.5rem 1.25rem}.box{max-height:94vh}}
+
+/* teks hero: split kata untuk animasi GSAP */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block}
