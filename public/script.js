@@ -117,11 +117,20 @@ const rupiah = n => 'Rp ' + n.toLocaleString('id-ID');
 const gmail = (subject, body) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-const askLink = name =>
-  gmail('Tanya produk: ' + name, `Halo MAMIAGRO,\n\nSaya ingin bertanya tentang produk: ${name}.\n\nTerima kasih.`);
+// HP -> mailto: (langsung membuka aplikasi email/Gmail di HP); desktop -> Gmail di web
+const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)
+  || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 
-const askMailto = name =>
-  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Tanya produk: ' + name)}`;
+const askUrl = name => {
+  const subject = 'Tanya produk: ' + name;
+  const body = `Halo MAMIAGRO,\n\nSaya ingin bertanya tentang produk: ${name}.\n\nTerima kasih.`;
+  return isMobile
+    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    : gmail(subject, body);
+};
+
+// di desktop dibuka di tab baru; di HP tidak perlu tab baru
+const askAttrs = isMobile ? '' : 'target="_blank" rel="noopener"';
 
 const syncLock = () => document.body.classList.toggle('lock', !modal.hidden);
 
@@ -210,7 +219,11 @@ chips.innerHTML = cats
   .join('');
 
 // tautan "Tanya Produk" tiap kartu
-cards.forEach(c => { c.querySelector('.ask').href = askLink(c.querySelector('h3').textContent); });
+cards.forEach(c => {
+  const a = c.querySelector('.ask');
+  a.href = askUrl(c.querySelector('h3').textContent);
+  if (isMobile) a.removeAttribute('target');
+});
 
 function render() {
   const t = q.value.trim().toLowerCase();
@@ -234,7 +247,7 @@ chips.onclick = e => {
 
 q.oninput = render;
 
-document.querySelectorAll('[data-cat]').forEach(a => a.addEventListener('click', () => {
+document.querySelectorAll('footer a[data-cat]').forEach(a => a.addEventListener('click', () => {
   curCat = a.dataset.cat;
   q.value = '';
   render();
@@ -259,8 +272,7 @@ grid.onclick = e => {
    <h4>Keunggulan</h4><ul class="check">${d.pros.map(x => `<li>${x}</li>`).join('')}</ul>
    <h4>Spesifikasi</h4><dl class="spec">${d.specs.map(s => `<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl>
    <div class="pm-foot"><div><small>Harga simulasi</small><strong>${rupiah(price)}</strong></div>
-   <a class="btn primary" href="${askLink(name)}" target="_blank" rel="noopener">Tanya via Email</a></div>
-   <a class="alt" href="${askMailto(name)}">Atau buka aplikasi email di perangkat</a>
+   <a class="btn primary" href="${askUrl(name)}" ${askAttrs}>Tanya via Email</a></div>
    <p class="note">Harga hanya simulasi dan dapat berubah.</p></div></div>`);
 };
 
