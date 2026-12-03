@@ -22,7 +22,7 @@
 // Teks kartu (nama, kategori, harga, deskripsi) dan GAMBAR sekarang ada di index.html.
 // Di sini hanya data tambahan untuk jendela detail.
 
-const CONTACT_EMAIL = 'anakmami@example.com'; // ganti dengan email kelompok
+const CONTACT_EMAIL = 'mamiagro20@gmail.com'; // ganti dengan email kelompok
 
 // kunci = data-id produk di index.html
 const PRODUCTS = {
@@ -327,8 +327,17 @@ const HERO = {intro: reduce ? 1 : 0, cam: reduce ? 1 : 0, scroll: 0};
 (function heroMotion() {
   if (reduce) return;
 
+  // refresh di tengah halaman: browser mengembalikan posisi scroll,
+  // jadi hero sudah di luar layar. Intro dilewati, langsung ke keadaan akhir.
+  const restored = scrollY > 80;
+
   // cadangan sederhana bila GSAP tidak termuat
   if (!window.gsap) {
+    if (restored) {
+      HERO.intro = 1;
+      HERO.cam = 1;
+      return;
+    }
     const t0 = performance.now();
     (function tick(t) {
       const p = Math.min((t - t0) / 3000, 1);
@@ -352,9 +361,16 @@ const HERO = {intro: reduce ? 1 : 0, cam: reduce ? 1 : 0, scroll: 0};
     .from('.hero .lead', {y: 24, opacity: 0, duration: .8, clearProps: 'all'}, '-=.5')
     .from('.hero .btn', {y: 20, opacity: 0, duration: .7, stagger: .12, clearProps: 'all'}, '-=.5');
 
-  // progres intro traktor & kamera
-  gsap.to(HERO, {intro: 1, duration: 3.2, ease: 'power3.out', delay: .3});
-  gsap.to(HERO, {cam: 1, duration: 2.4, ease: 'power3.out'});
+  if (restored) {
+    // lompat ke akhir animasi, tanpa efek yang setengah jadi
+    tl.progress(1);
+    HERO.intro = 1;
+    HERO.cam = 1;
+  } else {
+    // progres intro traktor & kamera
+    gsap.to(HERO, {intro: 1, duration: 3.2, ease: 'power3.out', delay: .3});
+    gsap.to(HERO, {cam: 1, duration: 2.4, ease: 'power3.out'});
+  }
 
   // efek scroll
   if (window.ScrollTrigger) {
@@ -367,6 +383,9 @@ const HERO = {intro: reduce ? 1 : 0, cam: reduce ? 1 : 0, scroll: 0};
       yPercent: -14, opacity: .15, ease: 'none',
       scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}
     });
+
+    // hitung ulang posisi setelah semua gambar/font selesai dimuat
+    addEventListener('load', () => ScrollTrigger.refresh());
   }
 })();
 
@@ -1026,8 +1045,16 @@ const HERO = {intro: reduce ? 1 : 0, cam: reduce ? 1 : 0, scroll: 0};
     let visible = true;
     new IntersectionObserver(e => visible = e[0].isIntersecting).observe(stage);
 
+    let last = 0;
+
     (function loop(t) {
       requestAnimationFrame(loop);
+
+      // delta waktu: kecepatan putar sama di layar 60/120 Hz.
+      // dihitung sebelum cek "visible" supaya tidak ada lonjakan saat kembali terlihat.
+      const dt = Math.min((t - last) / 16.67, 3);
+      last = t;
+
       if (!visible) return;
 
       const e = HERO.intro;
@@ -1044,10 +1071,11 @@ const HERO = {intro: reduce ? 1 : 0, cam: reduce ? 1 : 0, scroll: 0};
         rimC.position.set(Math.cos(t * .0004) * 7, 4, -Math.sin(t * .0004) * 6);
       }
 
-      // rotasi (inersia drag + putar otomatis) dan efek scroll
+      // rotasi (inersia drag + putar otomatis)
       if (!drag) {
-        vel *= .95;
-        rot += vel + (reduce ? 0 : .0025);
+        vel *= Math.pow(.95, dt);
+        // reduced motion: tetap berputar, tapi sangat pelan
+        rot += vel + (reduce ? .0006 : .0025) * dt;
       }
       pivot.rotation.y = rot + sc * 1.3;
       pivot.position.x = sc * 1.4;
@@ -1060,4 +1088,101 @@ const HERO = {intro: reduce ? 1 : 0, cam: reduce ? 1 : 0, scroll: 0};
       renderer.render(scene, cam);
     })(0);
   }
+})();
+
+
+/* =====================================================================
+   10. HUBUNGI KAMI (form kirim pesan ke email kelompok)
+   Memakai layanan FormSubmit (https://formsubmit.co), tanpa server sendiri.
+   Alamat tujuan = CONTACT_EMAIL di bagian 1.
+   ===================================================================== */
+
+(function contactForm() {
+  const form = $('#contactForm');
+  if (!form) return;
+
+  const status = $('#formStatus');
+  const send = form.querySelector('button[type="submit"]');
+  const mailLink = $('#cEmail');
+
+  // tampilkan alamat email kelompok di sisi kiri
+  if (mailLink) {
+    mailLink.textContent = CONTACT_EMAIL;
+    mailLink.href = 'mailto:' + CONTACT_EMAIL;
+  }
+
+  const say = (msg, type) => {
+    status.className = 'fstatus ' + (type || '');
+    status.textContent = msg;
+  };
+
+  // hapus tanda merah saat pengunjung mulai mengetik lagi
+  form.addEventListener('input', e => e.target.classList.remove('bad'));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    say('');
+
+    // validasi sederhana
+    let firstBad = null;
+    form.querySelectorAll('[required]').forEach(f => {
+      const ok = f.value.trim() && f.checkValidity();
+      f.classList.toggle('bad', !ok);
+      if (!ok && !firstBad) firstBad = f;
+    });
+    if (firstBad) {
+      firstBad.focus();
+      return say('Mohon lengkapi semua kolom dengan benar.', 'err');
+    }
+
+    // bot mengisi kolom jebakan -> pura-pura berhasil
+    if (form.elements._honey.value) {
+      form.reset();
+      return say('Pesan terkirim. Terima kasih!', 'ok');
+    }
+
+    // dibuka langsung dari file (file:///...) -> layanan email menolak
+    if (location.protocol === 'file:') {
+      return say('Form tidak bisa mengirim kalau halaman dibuka dari file langsung. Jalankan lewat Live Server atau hosting dulu (alamat harus diawali http:// atau https://).', 'err');
+    }
+
+    const data = new FormData(form);
+    data.delete('_honey');
+    data.append('_subject', 'MAMIAGRO — ' + data.get('subjek'));
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+
+    send.disabled = true;
+    send.textContent = 'Mengirim…';
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+        method: 'POST',
+        headers: {Accept: 'application/json'},
+        body: data
+      });
+      const json = await res.json().catch(() => ({}));
+      console.log('[MAMIAGRO kontak] respons:', res.status, json);
+
+      if (!res.ok || json.success === 'false' || json.success === false) {
+        const err = new Error(json.message || 'HTTP ' + res.status);
+        err.fromServer = true;
+        throw err;
+      }
+
+      form.reset();
+      say('Pesan terkirim. Terima kasih, tim kami akan membalas lewat email kamu.', 'ok');
+    } catch (err) {
+      console.warn('[MAMIAGRO kontak]', err);
+      const alasan = err.fromServer
+        ? 'Server menolak: ' + err.message
+        : 'Tidak bisa terhubung ke layanan email (cek internet atau matikan ad blocker).';
+      status.className = 'fstatus err';
+      status.innerHTML = 'Pesan belum terkirim. ' + alasan +
+        '<br>Alternatif: kirim langsung ke <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.';
+    } finally {
+      send.disabled = false;
+      send.textContent = 'Kirim Pesan';
+    }
+  });
 })();
