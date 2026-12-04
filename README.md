@@ -1,12 +1,12 @@
-# 🌴 MAMIAGRO — Powering Every Step of Your Plantation
+# MAMIAGRO — Powering Every Step of Your Plantation
 
 Website promosi peralatan perkebunan (karet, sawit, perawatan kebun, dan mesin) yang dibuat sebagai **Tugas Besar Mata Kuliah Komputasi Awan** oleh **Kelompok Anak Mami**.
 
-> ⚠️ **Catatan:** Seluruh harga produk di website ini adalah **simulasi** dan hanya dipakai untuk keperluan latihan/tugas kuliah. Website ini bukan toko online sungguhan.
+> **Catatan:** Seluruh harga produk di website ini adalah **simulasi** dan hanya dipakai untuk keperluan latihan/tugas kuliah. Website ini bukan toko online sungguhan.
 
 ---
 
-## 📑 Daftar Isi
+## Daftar Isi
 
 1. [Tentang Proyek](#-tentang-proyek)
 2. [Fitur Utama](#-fitur-utama)
@@ -25,7 +25,7 @@ Website promosi peralatan perkebunan (karet, sawit, perawatan kebun, dan mesin) 
 
 ---
 
-## 📖 Tentang Proyek
+## Tentang Proyek
 
 **MAMIAGRO** adalah brand fiktif yang mengumpulkan perkakas perkebunan untuk **karet**, **sawit**, dan **perawatan kebun** dalam satu katalog yang mudah dibaca. Setiap produk dilengkapi:
 
@@ -41,25 +41,25 @@ Website ini adalah **website statis** (hanya HTML, CSS, dan JavaScript). Tidak a
 
 ---
 
-## ✨ Fitur Utama
+## Fitur Utama
 
 | Fitur | Penjelasan |
 |-------|------------|
-| 🚜 **Traktor 3D interaktif** | Di bagian atas (hero) ada model traktor 3D buatan Three.js. Pengunjung bisa **menyeret (drag)** untuk memutarnya. Traktor masuk dari kiri dengan roda berputar, lampu kuning berkedip, dan ikut bergerak saat halaman di-scroll. |
-| 🔍 **Pencarian produk** | Kolom pencarian memfilter produk berdasarkan nama dan deskripsi secara langsung saat mengetik. |
-| 🏷️ **Filter kategori** | Tombol kategori (Semua, Karet, Sawit, Perawatan, Mesin) dibuat otomatis dari data produk. |
-| 🪟 **Jendela detail produk** | Tombol **Lihat Detail** membuka *modal* berisi gambar, keunggulan, spesifikasi, dan harga. |
-| 📧 **Tombol "Tanya Produk"** | Membuka Gmail (di desktop) atau aplikasi email (di HP) dengan subjek dan isi pesan yang sudah terisi otomatis. |
-| 👥 **Profil tim** | Kartu anggota yang bisa diklik untuk melihat profil, fokus kerja, dan keahlian. |
-| 💬 **Form Hubungi Kami** | Pesan dikirim langsung ke email kelompok lewat layanan FormSubmit, dilengkapi validasi dan perangkap spam (*honeypot*). |
-| 🎞️ **Animasi saat scroll** | Teks hero muncul per kata (GSAP), elemen lain muncul halus saat terlihat di layar. |
-| 📱 **Responsif** | Tampilan menyesuaikan layar desktop, tablet, dan HP, termasuk menu hamburger. |
-| ♿ **Aksesibilitas** | Ada tautan "Lewati ke konten", atribut ARIA, navigasi keyboard (tombol `Esc` menutup modal), dan dukungan `prefers-reduced-motion` bagi pengguna yang tidak nyaman dengan animasi. |
-| 🛟 **Cadangan (fallback)** | Jika Three.js, GSAP, atau WebGL gagal dimuat, halaman tetap bisa dipakai dan menampilkan pesan yang jelas. |
+| **Traktor 3D interaktif** | Di bagian atas (hero) ada model traktor 3D buatan Three.js. Pengunjung bisa **menyeret (drag)** untuk memutarnya. Traktor masuk dari kiri dengan roda berputar, lampu kuning berkedip, dan ikut bergerak saat halaman di-scroll. |
+| **Pencarian produk** | Kolom pencarian memfilter produk berdasarkan nama dan deskripsi secara langsung saat mengetik. |
+| **Filter kategori** | Tombol kategori (Semua, Karet, Sawit, Perawatan, Mesin) dibuat otomatis dari data produk. |
+| **Jendela detail produk** | Tombol **Lihat Detail** membuka *modal* berisi gambar, keunggulan, spesifikasi, dan harga. |
+| **Tombol "Tanya Produk"** | Membuka Gmail (di desktop) atau aplikasi email (di HP) dengan subjek dan isi pesan yang sudah terisi otomatis. |
+| **Profil tim** | Kartu anggota yang bisa diklik untuk melihat profil, fokus kerja, dan keahlian. |
+| **Form Hubungi Kami** | Pesan dikirim langsung ke email kelompok lewat layanan FormSubmit, dilengkapi validasi dan perangkap spam (*honeypot*). |
+| **Animasi saat scroll** | Teks hero muncul per kata (GSAP), elemen lain muncul halus saat terlihat di layar. |
+| **Responsif** | Tampilan menyesuaikan layar desktop, tablet, dan HP, termasuk menu hamburger. |
+| **Aksesibilitas** | Ada tautan "Lewati ke konten", atribut ARIA, navigasi keyboard (tombol `Esc` menutup modal), dan dukungan `prefers-reduced-motion` bagi pengguna yang tidak nyaman dengan animasi. |
+| **Cadangan (fallback)** | Jika Three.js, GSAP, atau WebGL gagal dimuat, halaman tetap bisa dipakai dan menampilkan pesan yang jelas. |
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 | Teknologi | Kegunaan | Versi |
 |-----------|----------|-------|
@@ -86,7 +86,7 @@ Website ini adalah **website statis** (hanya HTML, CSS, dan JavaScript). Tidak a
 
 ---
 
-## 📂 Struktur Folder
+## Struktur Folder
 
 ```
 Tubes_anak_mami/
@@ -117,7 +117,7 @@ Tubes_anak_mami/
 
 ---
 
-## 🚀 Cara Menjalankan di Komputer Lokal
+## Cara Menjalankan di Komputer Lokal
 
 ### Prasyarat
 
@@ -162,13 +162,13 @@ cd public
 npx serve .
 ```
 
-### ⚠️ Jangan buka dengan klik dua kali (`file:///`)
+### Jangan buka dengan klik dua kali (`file:///`)
 
 Halaman tetap tampil, tetapi **form Hubungi Kami tidak akan bisa mengirim pesan**. Layanan email menolak permintaan dari alamat `file://`. Selalu jalankan lewat `http://` atau `https://` seperti cara di atas.
 
 ---
 
-## 🗂️ Penjelasan Setiap File
+## Penjelasan Setiap File
 
 ### `public/index.html`
 
@@ -186,7 +186,7 @@ Berisi seluruh kerangka halaman, dengan urutan bagian:
 | 8 | `footer` | Navigasi cepat, kategori, dan info kelompok |
 | 9 | `#modal` | Jendela pop-up (dipakai oleh detail produk dan profil tim) |
 
-> 💡 **Kartu produk dan kartu anggota tim ditulis langsung di HTML** (bukan dibuat oleh JavaScript), sehingga nama, harga, deskripsi, dan gambar mudah diedit. Di HTML ada komentar bertanda `★★★` yang menunjukkan lokasi bagian yang biasa diedit.
+> **Kartu produk dan kartu anggota tim ditulis langsung di HTML** (bukan dibuat oleh JavaScript), sehingga nama, harga, deskripsi, dan gambar mudah diedit. Di HTML ada komentar bertanda `★★★` yang menunjukkan lokasi bagian yang biasa diedit.
 
 ### `public/style.css`
 
@@ -216,7 +216,7 @@ Dibagi menjadi 10 bagian bernomor:
 
 ---
 
-## 🛒 Katalog Produk
+## Katalog Produk
 
 | ID | Produk | Kategori | Harga (simulasi) | Gambar |
 |----|--------|----------|------------------|--------|
@@ -229,7 +229,7 @@ Dibagi menjadi 10 bagian bernomor:
 
 ---
 
-## ✏️ Panduan Mengedit Konten
+## Panduan Mengedit Konten
 
 ### 1. Mengganti email tujuan
 
@@ -319,7 +319,7 @@ Letakkan foto baru di `public/images/` dengan nama yang sama, atau ubah `src` di
 
 ---
 
-## 💬 Cara Kerja Form "Hubungi Kami"
+## Cara Kerja Form "Hubungi Kami"
 
 ```
 Pengunjung isi form
@@ -348,7 +348,7 @@ FormSubmit meneruskan pesan ke email kelompok
 
 ---
 
-## 🌐 Cara Deploy ke Internet
+## Cara Deploy ke Internet
 
 Karena website ini statis, semua folder `public/` dapat di-hosting di layanan hosting statis. Berikut beberapa pilihan umum (pilih sesuai ketentuan tugas dosen):
 
@@ -364,7 +364,7 @@ Setelah online, alamat akan berawalan `https://`, sehingga form kontak bisa dipa
 
 ---
 
-## 🧯 Pemecahan Masalah (Troubleshooting)
+## Pemecahan Masalah (Troubleshooting)
 
 | Gejala | Kemungkinan penyebab | Solusi |
 |--------|----------------------|--------|
@@ -380,7 +380,7 @@ Setelah online, alamat akan berawalan `https://`, sehingga form kontak bisa dipa
 
 ---
 
-## 👥 Tim Pengembang
+## Tim Pengembang
 
 **Kelompok: Anak Mami** (4 anggota) · Brand proyek: **MAMIAGRO**
 
@@ -393,7 +393,7 @@ Setelah online, alamat akan berawalan `https://`, sehingga form kontak bisa dipa
 
 ---
 
-## 📝 Catatan Kontribusi & Dokumentasi
+## Catatan Kontribusi & Dokumentasi
 
 Catatan lengkap kontribusi per anggota tersimpan di [`docs/kontribusi.csv`](docs/kontribusi.csv). Ringkasannya:
 
@@ -416,7 +416,7 @@ git push origin main                 # kirim ke GitHub
 
 ---
 
-## 🔧 Hal yang Masih Bisa Diperbaiki
+## Hal yang Masih Bisa Diperbaiki
 
 Beberapa hal yang ditemukan saat membaca kode, bisa dikerjakan jika ada waktu:
 
@@ -430,7 +430,7 @@ Beberapa hal yang ditemukan saat membaca kode, bisa dikerjakan jika ada waktu:
 
 ---
 
-## 📄 Lisensi & Penggunaan
+## Lisensi & Penggunaan
 
 Proyek ini dibuat untuk **keperluan pendidikan** (Tugas Besar Komputasi Awan). Nama brand, produk, dan harga bersifat **fiktif/simulasi**. Jika ingin memakai ulang kode, mohon cantumkan sumber kelompok **Anak Mami**.
 
