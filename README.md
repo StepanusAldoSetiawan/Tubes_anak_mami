@@ -4,27 +4,6 @@ Website promosi peralatan perkebunan (karet, sawit, perawatan kebun, dan mesin) 
 
 > **Catatan:** Seluruh harga produk di website ini adalah **simulasi** dan hanya dipakai untuk keperluan latihan/tugas kuliah. Website ini bukan toko online sungguhan.
 
----
-
-## Daftar Isi
-
-1. [Tentang Proyek](#-tentang-proyek)
-2. [Fitur Utama](#-fitur-utama)
-3. [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
-4. [Struktur Folder](#-struktur-folder)
-5. [Cara Menjalankan di Komputer Lokal](#-cara-menjalankan-di-komputer-lokal)
-6. [Penjelasan Setiap File](#-penjelasan-setiap-file)
-7. [Katalog Produk](#-katalog-produk)
-8. [Panduan Mengedit Konten](#-panduan-mengedit-konten)
-9. [Cara Kerja Form "Hubungi Kami"](#-cara-kerja-form-hubungi-kami)
-10. [Cara Deploy ke Internet](#-cara-deploy-ke-internet)
-11. [Pemecahan Masalah (Troubleshooting)](#-pemecahan-masalah-troubleshooting)
-12. [Tim Pengembang](#-tim-pengembang)
-13. [Catatan Kontribusi & Dokumentasi](#-catatan-kontribusi--dokumentasi)
-14. [Hal yang Masih Bisa Diperbaiki](#-hal-yang-masih-bisa-diperbaiki)
-
----
-
 ## Tentang Proyek
 
 **MAMIAGRO** adalah brand fiktif yang mengumpulkan perkakas perkebunan untuk **karet**, **sawit**, dan **perawatan kebun** dalam satu katalog yang mudah dibaca. Setiap produk dilengkapi:
